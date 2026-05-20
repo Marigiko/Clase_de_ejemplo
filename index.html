@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Página de Ejemplo</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0077cc;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #005fa3;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .card {
+      background: #fafafa;
+      border: 1px solid #ddd;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #0077cc;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      background: #222;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Mi Sitio Web</h1>
+    <p>Ejemplo básico de un archivo index.html</p>
+  </header>
+
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#">Servicios</a>
+    <a href="#">Contacto</a>
+  </nav>
+
+  <main>
+    <h2>Bienvenido</h2>
+    <p>
+      Esta es una página HTML de ejemplo con estilos CSS y un poco de JavaScript.
+    </p>
+
+    <div class="card">
+      <h3>Tarjeta de ejemplo</h3>
+      <p>
+        Puedes modificar este contenido para crear tu propio sitio web.
+      </p>
+
+      <button onclick="mostrarUsuarios()">
+        Haz clic
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mi Sitio Web</p>
+  </footer>
+
+  <script>
+
+      async function mostrarUsuarios() {
+
+          try {
+
+              const res = await fetch(
+                  "/.netlify/functions/usuarios"
+              );
+
+              const data = await res.json();
+
+              console.log(data);
+
+              alert(JSON.stringify(data, null, 2));
+
+          } catch (error) {
+
+              console.error(error);
+
+              alert("Error al obtener usuarios");
+
+          }
+
+      }
+
+  </script>
+
+</body>
+</html>
